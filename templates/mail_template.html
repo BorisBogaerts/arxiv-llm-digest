@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+  <body style="font-family: Arial, Helvetica, sans-serif; line-height: 1.5; color: #222;">
+
+    <!-- Digest Header -->
+    <h1 style="margin-bottom: 4px;">
+      🧠 arXiv Daily Digest
+    </h1>
+    <p style="margin-top: 0; font-size: 14px; color: #555;">
+      {{ papers | length }} papers · {{ date }}
+    </p>
+
+    <hr style="border: none; border-top: 2px solid #ddd; margin: 16px 0;">
+
+    <!-- Papers -->
+    {% for paper in papers %}
+    <div style="border: 1px solid #ddd; padding: 14px; border-radius: 8px; margin-bottom: 20px;">
+
+      <!-- Title -->
+      <h2 style="margin-bottom: 4px;">
+        📄 {{ paper.paper.title }}
+      </h2>
+
+      <!-- Metadata -->
+      <p style="margin-top: 0; font-size: 13px; color: #555;">
+        <strong>Authors:</strong> {{ paper.paper.authors | join(", ") }}<br>
+        🔗 <a href="{{ paper.paper.arxiv_url }}">url</a>
+            <a href="{{ paper.paper.pdf_url }}">pdf</a>
+      </p>
+
+      <!-- Summary -->
+      {% if paper.paper.summary %}
+      <ul style="margin-top: 8px;">
+        {% for point in paper.paper.summary %}
+        <li>{{ point }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+
+      <!-- Collapsible Abstract -->
+      {% if paper.paper.abstract %}
+      <details style="margin-top: 8px;">
+        <summary style="cursor: pointer; font-weight: bold;">
+          📘 Full Abstract
+        </summary>
+        <p style="margin-top: 8px;">
+          {{ paper.paper.abstract }}
+        </p>
+      </details>
+      {% endif %}
+
+      <!-- Collapsible LLM judgement -->
+      {% if paper.final_keep %}
+      <details style="margin-top: 8px;">
+        <summary style="cursor: pointer; font-weight: bold;">
+          🤖 LLM Judgement
+        </summary>
+        <p style="margin-top: 8px;">
+          Assigned category: {{ paper.final_keep.category }}<br>
+          Reasoning: {{ paper.final_keep.reason }}
+        </p>
+      </details>
+      {% endif %}
+
+    </div>
+    {% endfor %}
+
+    <!-- Footer -->
+    <p style="font-size: 12px; color: #888; margin-top: 24px;">
+      Generated automatically by your arXiv LLM summarizer 🤖
+    </p>
+
+  </body>
+</html>

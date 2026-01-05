@@ -1,0 +1,26 @@
+[project]
+name = "arxiv_llm_digest"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "accelerate>=1.12.0",
+    "arxiv>=2.3.1",
+    "kernels>=0.11.5",
+    "numpy>=2.3.5",
+    "transformers>=4.57.3",
+    "torch>=2.9.1",
+    "mamba-ssm>=2.2.6.post3",
+    "causal-conv1d>=1.5.3.post1",
+    "keyring>=25.7.0",
+    "markdown>=3.10",
+    "jinja2>=3.1.6",
+]
+
+[project.optional-dependencies]
+tensorrt = [
+    "tensorrt>=10.13.3.9.post1",
+    "torch-tensorrt>=2.9.0",
+]
+

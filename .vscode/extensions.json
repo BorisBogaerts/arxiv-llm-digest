@@ -1,0 +1,10 @@
+{
+    // Recommended VS Code extensions for this project
+    "recommendations": [
+        "astral-sh.ty",
+        "charliermarsh.ruff",
+        "rohaquinlop.complexipy",
+        "streetsidesoftware.code-spell-checker",
+        "the0807.uv-toolkit"
+    ]
+}
